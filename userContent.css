@@ -1,25 +1,25 @@
-:host, :root {
-    --aqua-accent-1: #6aa0bd;
-    --aqua-accent-2: #6cabcd;
-    --aqua-accent-3: #82b3ce;
-    --aqua-accent-4: #65b8f9;
-
-    --in-content-primary-button-background: var(--aqua-accent-1) !important;
-    --in-content-primary-button-background-hover: var(--aqua-accent-2) !important;
-    --in-content-primary-button-background-active: var(--aqua-accent-3) !important;
-    --newtab-textbox-background-color: #373737 !important;
-    --newtab-topsites-background-color:  #373737 !important;
+.nova-outer-wrapper {
+    display: flex;
+    justify-content: center;
+    flex-flow: column
 }
 
-.logo-and-wordmark {
+.nova-enabled.container {
+    display: block !important;
+    margin-inline: 0 !important;
+}
+
+.nova-enabled.container .search-wrapper {
+    padding-top: 0 !important;
+}
+
+.nova-enabled.container .sidebar-inline-start,
+.nova-enabled.container .sidebar-inline-end,
+.nova-enabled.container .logo-and-wordmark-wrapper,
+.nova-enabled.container .sticky-search-sentinel {
     display: none !important;
 }
 
-/* Set text highlight colour */
-::-moz-selection {
-    color: #c0c0c0 !important;
-    background: #606060 !important;
+.nova-enabled.container .top-sites-list {
+  gap: 40px !important;
 }
-
-/* Set scrollbar colours to dark */
-:root{ scrollbar-color: #474749 #323234 }

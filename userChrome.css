@@ -1,33 +1,31 @@
 :root {
-    --aqua-accent-1: #6aa0bd;
-    --aqua-accent-2: #6cabcd;
-    --aqua-accent-3: #82b3ce;
-    --aqua-accent-4: #65b8f9;
+    --global-border-radius: 8px;
 
-    /* Toolbar background colours */
-    --lwt-accent-color: #202024 !important;
-    --lwt-accent-color-inactive: var(--lwt-accent-color) !important;
-    --toolbar-bgcolor: #323234 !important;
-    --lwt-selected-tab-background-color: var(--toolbar-bgcolor) !important;
-    --lwt-toolbar-field-background-color: #474749 !important;
-    --lwt-toolbar-field-focus: var(--lwt-toolbar-field-background-color) !important;
-    --autocomplete-popup-highlight-background: var(--aqua-accent-1) !important;
-    --urlbar-popup-url-color: var(--aqua-accent-4) !important;
-    --toolbarbutton-icon-fill-attention: var(--aqua-accent-1) !important;
-    --toolbarbutton-active-background: var(--lwt-toolbar-field-background-color) !important;
-    --toolbarbutton-hover-background: var(--lwt-toolbar-field-background-color) !important;
-    --arrowpanel-background: var(--lwt-toolbar-field-background-color) !important;
-    --tab-loading-fill: var(--aqua-accent-4) !important;
+    --tabstrip-min-height: 44px !important;
 
-    /* Settings input colours */
-    --in-content-primary-button-background: var(--aqua-accent-1) !important;
-    --in-content-primary-button-background-hover: var(--aqua-accent-4)!important;
-    --in-content-primary-button-background-active: var(--aqua-accent-3) !important;
+    --tab-margin-block: 4px !important;
+    --tab-border-radius: var(--global-border-radius) !important;
+    --tab-background-color: #23222A !important;
+    --tab-background-color-selected: var(--toolbar-background-color) !important;
+
+    --popup-border-radius: var(--global-border-radius) !important;
+
+    --toolbarbutton-border-radius: var(--global-border-radius) !important;
+}
+
+/* Remove bottom radius and bottom margin from current tab */
+.tabbrowser-tab:is([selected], [multiselected]) .tab-background {
+    outline: none !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    margin-bottom: 0 !important;
+    min-height: calc(var(--tab-min-height) + var(--tab-block-margin)) !important;
 }
 
 /* Improve appearance of tab context line */
 .tab-context-line {
-    margin: 0 !important;
+    inset-block-start: 4px !important;
+    inset-inline: 2px !important;
     border-radius: 0 !important;
     border-top-left-radius: var(--tab-border-radius) !important;
     border-top-right-radius: var(--tab-border-radius) !important;
@@ -38,30 +36,7 @@
 
 /* Add context line to current private browsing tab */
 #main-window[privatebrowsingmode="temporary"] tab[selected] .tab-context-line {
-    background-color: #8000d7 !important;
-}
-
-/* Add background to inactive tabs */
-.tabbrowser-tab:not(:hover) .tab-background {
-    background-color: #272727 !important;
-}
-
-/* Remove bottom radius and bottom margin from current tab */
-.tabbrowser-tab:is([selected], [multiselected]) .tab-background {
-    border-bottom-left-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
-    margin-bottom: 0 !important;
-    min-height: calc(var(--tab-min-height) + var(--tab-block-margin)) !important;
-    background: var(--toolbar-background-color) !important;
-}
-
-.tab-loading-burst[bursting]::before {
-    fill: #737373 !important
-}
-
-/* Fix awful icon colour */
-#star-button[starred], .urlbarView-row[source="bookmarks"] > .urlbarView-row-inner > .urlbarView-no-wrap > .urlbarView-favicon, #urlbar-engine-one-off-item-bookmarks {
-    fill: var(--aqua-accent-4) !important;
+    background-color: #764edd !important;
 }
 
 /* Remove awful expanding URL bar */
@@ -73,11 +48,33 @@
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
+  border-top-left-radius: var(--popup-border-radius) !important;
+  border-top-right-radius: var(--popup-border-radius) !important;
+}
+.urlbarView-background {
+    inset-inline: 3px !important;
+}
+.urlbar[popover-open][focused] > .urlbar-input-container {
+    outline: none !important;
+}
+.urlbarView-results {
+  padding-inline: 4px;
 }
 
-#urlbar ::-moz-selection,
-.searchbar-textbox ::-moz-selection {
-    background: #737373 !important;
+/* Bookmark fixes */
+toolbarbutton.bookmark-item:not(.subviewbutton) {
+    padding-inline: 6px !important;
+    margin-inline: 0 !important;
+    margin-block: 3px !important;
+}
+.toolbarbutton-icon {
+    margin-inline-end: 4px !important;
+}
+.toolbar-menupopup {
+  margin-top: 3px !important;
+}
+.toolbar-menupopup menupopup {
+  margin-left: 8px !important;
 }
 
 /* Hide separator and open all in tabs option in bookmarks folder */
@@ -118,9 +115,4 @@ menuseparator.bookmarks-actions-menuseparator, menuitem.openintabs-menuitem {
 /* Media context menu (audio/video) */
 #context-sendaudio {
     display: none !important;
-}
-
-/* Set text highlight colour */
-::-moz-selection {
-    background: #b1b1b3 !important;
 }
