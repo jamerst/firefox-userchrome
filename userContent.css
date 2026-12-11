@@ -1,7 +1,7 @@
 .nova-outer-wrapper {
     display: flex;
     justify-content: center;
-    flex-flow: column
+    flex-flow: column;
 }
 
 .nova-enabled.container {
